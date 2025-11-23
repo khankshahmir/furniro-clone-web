@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Furniro — Clone</title>
+  <style>
+    /* Reset & base */
+    :root{
+      --accent:#B88E2F;
+      --text:#333;
+      --muted:#9F9F9F;
+      --bg:#fff;
+      --card:#F4F5F7;
+      --shadow: 0 10px 40px rgba(0,0,0,0.08);
+      --max:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Roboto, system-ui, -apple-system, 'Segoe UI', Arial; color:var(--text); background:var(--bg); font-size:15px}
+    img{max-width:100%;display:block}
+    .container{width:90%;max-width:var(--max);margin:0 auto}
+
+    /* Header */
+    header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-family:Montserrat, sans-serif}
+    .logo img{width:38px;height:38px;object-fit:contain}
+    nav{display:flex;gap:28px;align-items:center}
+    nav a{text-decoration:none;color:var(--text);font-weight:500;font-size:0.95rem;position:relative}
+    nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent);transition:width .25s}
+    nav a:hover::after{width:100%}
+
+    .header-actions{display:flex;gap:12px;align-items:center}
+    .icon-btn{width:34px;height:34px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;cursor:pointer}
+
+    /* Hero */
+    .hero{background-image:linear-gradient(rgba(255,255,255,0.12),rgba(255,255,255,0.12)), url('https://i.ibb.co/9kbZfTBH/Background-image-for-the-main-banner.jpg');background-size:cover;background-position:center;min-height:520px;display:flex;align-items:center}
+    .hero .container{display:flex;align-items:center;justify-content:flex-end;padding:64px 0}
+    .hero-card{background:#FFF3E3;padding:34px;border-radius:10px;max-width:520px;box-shadow:var(--shadow)}
+    .label{font-weight:700;letter-spacing:3px;font-size:0.85rem;margin-bottom:8px}
+    .hero-title{font-size:2.6rem;color:var(--accent);margin-bottom:12px;line-height:1.05}
+    .hero-desc{color:var(--text);margin-bottom:20px}
+    .hero-btn{background:var(--accent);color:#fff;padding:12px 30px;border-radius:6px;border:none;font-weight:700;cursor:pointer}
+
+    /* Browse Range */
+    .browse-range{padding:64px 0;text-align:center}
+    .section-title{font-size:2rem;font-weight:700;margin-bottom:6px}
+    .section-sub{color:var(--muted);margin-bottom:30px}
+    .range-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto}
+    .range-card{cursor:pointer}
+    .range-card .media{height:320px;border-radius:10px;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center}
+    .range-card h3{text-align:center;margin-top:12px;font-size:1.15rem}
+
+    /* Products */
+    .products{padding:56px 0;background:var(--bg)}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1400px;margin:24px auto 0}
+    .product-card{background:var(--card);border-radius:8px;overflow:hidden;position:relative;transition:transform .35s, box-shadow .35s}
+    .product-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px rgba(0,0,0,0.12)}
+    .product-image{height:230px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:var(--card)}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .product-card:hover .product-image img{transform:scale(1.06)}
+    .product-badge{position:absolute;top:12px;right:12px;background:#E97171;color:#fff;padding:6px 10px;border-radius:999px;font-weight:600}
+    .product-info{padding:16px}
+    .product-name{font-weight:700;margin-bottom:6px}
+    .product-desc{color:#777;margin-bottom:10px}
+    .price-row{display:flex;align-items:center;gap:10px}
+    .current-price{font-weight:700}
+    .original-price{text-decoration:line-through;color:#b0b0b0}
+    
+    .products-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+
+    /* Inspiration */
+    .inspiration{padding:60px 0;background:#FCF8F3;display:flex;gap:28px;align-items:stretch}
+    .inspo-left{flex:0 0 420px;padding:24px}
+    .inspo-left h3{font-size:2rem;margin-bottom:12px}
+    .inspo-left p{color:#616161;margin-bottom:16px}
+    .inspo-cta{background:var(--accent);color:#fff;border:none;padding:12px 18px;border-radius:6px;cursor:pointer}
+    .carousel-wrap{flex:1;overflow:hidden}
+    .carousel{display:flex;gap:18px;transition:transform .6s ease}
+    .carousel .item{min-width:404px;height:582px;border-radius:6px;overflow:hidden;background:var(--card);position:relative}
+    .room-info{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,0.72);backdrop-filter:blur(4px);padding:16px;border-radius:6px}
+
+    /* Share & Gallery */
+    .share{padding:48px 0;text-align:center}
+    .gallery-grid{max-width:1100px;margin:18px auto 0}
+
+    /* Footer */
+    footer{padding:36px 0;border-top:1px solid #e7e7e7}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:36px;max-width:1400px;margin:0 auto}
+    .footer h4{color:var(--muted);margin-bottom:18px}
+    .newsletter{display:flex;gap:8px}
+    .newsletter input{flex:1;padding:8px;border:1px solid #ddd;border-radius:4px}
+    .newsletter button{background:transparent;border:1px solid var(--text);padding:8px 12px;border-radius:4px;cursor:pointer}
+
+    /* small devices */
+    @media (max-width:1024px){
+      .products-grid{grid-template-columns:repeat(3,1fr)}
+      .range-grid{grid-template-columns:repeat(2,1fr)}
+      .carousel .item{min-width:320px;height:420px}
+    }
+    @media (max-width:768px){
+      nav{display:none}
+      .hero .container{justify-content:center}
+      .range-grid{grid-template-columns:1fr;gap:18px}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .inspiration{flex-direction:column}
+      .inspo-left{order:2}
+    }
+    @media (max-width:480px){
+      .product-image{height:180px}
+      .carousel .item{min-width:280px;height:360px}
+    }
+    
+.products .section-title {
+    text-align: center !important;
+    width: 100%;
+    display: block;
+    margin: 0 auto 40px; 
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><img src="https://i.ibb.co/JjW0Jz78/logo.png" alt="logo"> <span>Furniro</span></div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#shop">Products</a>
+        <a href="#inspire">Inspire</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="search">🔍</button>
+        <button class="icon-btn" aria-label="account">👤</button>
+        <button class="icon-btn" aria-label="cart">🛒</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="hero">
+    <div class="container">
+      <div class="hero-card" role="region" aria-labelledby="hero-title">
+        <div class="label">NEW ARRIVAL</div>
+        <h1 id="hero-title" class="hero-title">Discover Our New Collection</h1>
+        <p class="hero-desc">Curated pieces to make your home look modern and cozy.</p>
+        <button class="hero-btn">Shop Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANGE -->
+  <section class="browse-range">
+    <div class="container">
+      <h2 class="section-title">Browse The Range</h2>
+      <p class="section-sub">Explore collections and find the right style for your home</p>
+      <div class="range-grid">
+        <div class="range-card">
+          <div class="media"><img src="https://i.ibb.co/1t1vWM64/Dining-room.png" alt="Dining room"></div>
+          <h3>Dining</h3>
+        </div>
+        <div class="range-card">
+          <div class="media"><img src="https://i.ibb.co/6025SwYc/Living-room.png" alt="Living room"></div>
+          <h3>Living</h3>
+        </div>
+        <div class="range-card">
+          <div class="media"><img src="https://i.ibb.co/5hXh1D5k/Bedroom.png" alt="Bedroom"></div>
+          <h3>Bedroom</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="shop" class="products">
+    <div class="container">
+      <h2 class="section-title">Our Products</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge">-30%</span><img src="https://i.ibb.co/84jn2ZHx/Syltherine-cafe-chair.png" alt="Syltherine"></div>
+          <div class="product-info"><div class="product-name">Syltherine</div><div class="product-desc">Stylish cafe chair</div><div class="price-row"><div class="current-price">Rp 2.500.000</div><div class="original-price">Rp 3.500.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><img src="https://i.ibb.co/39mkQRmY/Leviosa-cafe-chair.png" alt="Leviosa"></div>
+          <div class="product-info"><div class="product-name">Leviosa</div><div class="product-desc">Stylish cafe chair</div><div class="price-row"><div class="current-price">Rp 2.500.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge">-50%</span><img src="https://i.ibb.co/gbfyv6G2/Lolito-sofa.png" alt="Lolito"></div>
+          <div class="product-info"><div class="product-name">Lolito</div><div class="product-desc">Luxury big sofa</div><div class="price-row"><div class="current-price">Rp 7.000.000</div><div class="original-price">Rp 14.000.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge new">New</span><img src="https://i.ibb.co/Xf42Tq5G/Respira-outdoor-table.jpg" alt="Respira"></div>
+          <div class="product-info"><div class="product-name">Respira</div><div class="product-desc">Outdoor bar table and stool</div><div class="price-row"><div class="current-price">Rp 500.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><img src="https://i.ibb.co/HZ168Jn/Grifo-night-lamp.png" alt="Grifo"></div>
+          <div class="product-info"><div class="product-name">Grifo</div><div class="product-desc">Night lamp</div><div class="price-row"><div class="current-price">Rp 1.500.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge new">New</span><img src="https://i.ibb.co/5gB0NLqY/Muggo-mug.png" alt="Muggo"></div>
+          <div class="product-info"><div class="product-name">Muggo</div><div class="product-desc">Small mug</div><div class="price-row"><div class="current-price">Rp 150.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge">-50%</span><img src="https://i.ibb.co/LdkXZZXx/Pingky-bed-set.jpg" alt="Pingky"></div>
+          <div class="product-info"><div class="product-name">Pingky</div><div class="product-desc">Cute bed set</div><div class="price-row"><div class="current-price">Rp 7.000.000</div><div class="original-price">Rp 14.000.000</div></div></div>
+        </div>
+        <div class="product-card">
+          <div class="product-image"><span class="product-badge new">New</span><img src="https://i.ibb.co/tpxHJSMz/Potty-flower-pot.jpg" alt="Potty"></div>
+          <div class="product-info"><div class="product-name">Potty</div><div class="product-desc">Minimalist flower pot</div><div class="price-row"><div class="current-price">Rp 500.000</div></div></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:22px"><button class="hero-btn">Show More</button></div>
+    </div>
+  </section>
+
+  <!-- INSPIRATION -->
+  <section id="inspire" class="inspiration">
+    <div class="container" style="display:flex;gap:28px;align-items:stretch">
+      <div class="inspo-left">
+        <h3>50+ Beautiful rooms inspiration</h3>
+        <p>Our designers already made a lot of beautiful prototype rooms that inspire you.</p>
+        <button class="inspo-cta">Explore More</button>
+      </div>
+      <div class="carousel-wrap">
+        <div class="carousel" id="carousel">
+          <div class="item"><img src="https://i.ibb.co/SDL75HnC/1st.png" alt="1"><div class="room-info"><div class="room-number">01 — Bed Room</div><div class="room-name">Inner Peace Room</div></div></div>
+          <div class="item"><img src="https://i.ibb.co/whY3DCVJ/2nd.png" alt="2"><div class="room-info"><div class="room-number">02 — Living Room</div><div class="room-name">Cozy Living</div></div></div>
+          <div class="item"><img src="https://i.ibb.co/Fkxw1tLR/3rd.png" alt="3"><div class="room-info"><div class="room-number">03 — Kitchen</div><div class="room-name">Minimal Kitchen</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="share">
+    <div class="container">
+      <p class="section-sub">Share your setup with</p>
+      <h2 class="section-title">#FurniroFurniture</h2>
+      <div class="gallery-grid"><img src="https://i.ibb.co/xtRQmDrL/grid.png" alt="grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h3 style="margin-bottom:12px">Furniro.</h3>
+        <p style="color:var(--muted);line-height:1.8">400 University Drive Suite 200 Coral Gables, FL 33134 USA</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul style="list-style:none;padding-left:0;color:var(--text)">
+          <li style="margin-bottom:8px"><a href="#">Home</a></li>
+          <li style="margin-bottom:8px"><a href="#shop">Shop</a></li>
+          <li style="margin-bottom:8px"><a href="#inspire">Inspire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul style="list-style:none;padding-left:0;color:var(--text)">
+          <li style="margin-bottom:8px">Payment Options</li>
+          <li style="margin-bottom:8px">Returns</li>
+          <li style="margin-bottom:8px">Privacy Policy</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <form class="newsletter" onsubmit="event.preventDefault();subscribe()">
+          <input type="email" placeholder="Enter your email" required id="nl-email">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="nl-success" style="display:none;margin-top:10px;background:#2EC1AC;color:#fff;padding:8px;border-radius:6px">✓ Thanks for subscribing!</div>
+      </div>
+    </div>
+    <div style="max-width:var(--max);margin:18px auto 40px;color:#777;font-size:0.95rem">© 2025 Furniro. All rights reserved</div>
+  </footer>
+
+  <script>
+    
+    (function(){
+      const carousel = document.getElementById('carousel');
+      const items = carousel.querySelectorAll('.item');
+      let idx = 0;
+      function show(i){
+        const w = items[0].offsetWidth + 18; // gap
+        carousel.style.transform = 'translateX(-'+(i*w)+'px)';
+      }
+      function next(){ idx = (idx+1) % items.length; show(idx); }
+      let t = setInterval(next,4000);
+       
+      carousel.addEventListener('mouseenter',()=>clearInterval(t));
+      carousel.addEventListener('mouseleave',()=>t = setInterval(next,4000));
+    })();
+
+    function subscribe(){
+      document.getElementById('nl-success').style.display='block';
+      setTimeout(()=>document.getElementById('nl-success').style.display='none',3000);
+    }
+  </script>
+</body>
+</html>
